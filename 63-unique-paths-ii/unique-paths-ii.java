@@ -1,34 +1,36 @@
 class Solution {
     int[][] dp;
-
-    int solve(int[][] arr, int n, int m) {
-        if (dp == null) {
-            dp = new int[n + 1][m + 1];
-            for (int i = 0; i < dp.length; i++) {
-                Arrays.fill(dp[i], -1);
-            }
-        }
-        if (n < 0 || m < 0) {
+   
+    int solve(int [][] og,int row, int col){
+        //boundrycheck
+        if(row<0 || col<0){
             return 0;
         }
-        if (arr[n][m] == 1) {
+        //obstaclecheck
+        if(og[row][col] == 1){
             return 0;
         }
-        if (n == 0 && m == 0) {
-            return 1;
+         if(row==0 && col==0){
+            return  1;
+        }
+        if(dp[row][col] !=-1){
+            return dp[row][col];
         }
 
-        if (dp[n][m] != -1) {
-            return dp[n][m];
-        }
-
-        dp[n][m] = solve(arr, n - 1, m) + solve(arr, n, m - 1);
-        return dp[n][m];
+        dp[row][col] = solve(og,row-1,col)+solve(og,row,col-1);
+        return dp[row][col];
     }
-
     public int uniquePathsWithObstacles(int[][] og) {
-        int n = og.length;
-        int m = og[0].length;
-        return solve(og, n - 1, m - 1);
+        
+        int row=og.length;
+        int col=og[0].length;
+
+       dp=new int[row][col];
+        int path=0;
+         for(int i=0;i<row;i++){
+        Arrays.fill(dp[i],-1);
+    }
+       path= solve(og,row-1,col-1);  
+       return path;  
     }
 }
