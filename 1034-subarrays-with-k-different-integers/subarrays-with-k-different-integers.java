@@ -7,14 +7,13 @@ class Solution {
 
         for(int right=0;right<nums.length;right++){
             map.put(nums[right],map.getOrDefault(nums[right],0)+1);
-            if(map.size() > k){
+
                 while(map.size() > k){
                     map.put(nums[left],map.getOrDefault(nums[left] ,0)-1);
                     if(map.get(nums[left] )==0){
                         map.remove(nums[left]);
                     }
                     left++;
-                }
             }
             count+=right-left+1;
         }
