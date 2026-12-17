@@ -8,7 +8,7 @@ class Solution {
         int n=students.length;
         int i=0;
         int shift=0;
-        while(!q.isEmpty() && shift< q.size() && i<n ){
+        while(!q.isEmpty() && shift< n && i<n ){
             int stud=q.poll();
             if(sandwiches[i] != stud){
                 shift++;
