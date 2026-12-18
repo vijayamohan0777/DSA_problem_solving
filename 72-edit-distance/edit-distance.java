@@ -1,41 +1,40 @@
 class Solution {
-
-    int minop(int i, int j, String s1, String s2, int[][] dp) {
-        if (i < 0) {
-            return j + 1; //if s1 is empty ""  insert all char of s2
+    int[][] dp;  
+    
+    int solve(String w1,String w2,int l1,int l2){
+       
+        if(l1 < 0 ){
+            return l2+1;
         }
-        if (j < 0) {
-            return i + 1; // if s2 is empty ""  delete all char of s1
+        if(l2<0){
+            return l1+1;
+        }
+         if(dp[l1][l2] !=-1){
+            return dp[l1][l2];
         }
 
-        if (dp[i][j] != -1) {
-            return dp[i][j];
+        if(w1.charAt(l1) == w2.charAt(l2)){
+           dp[l1][l2] =solve(w1,w2,l1-1,l2-1);
+           return dp[l1][l2];
         }
-        int minways = 0;
-        if (s1.charAt(i) == s2.charAt(j)) {
-            minways = minop(i - 1, j - 1, s1, s2, dp);
-        } else {
-            int replace = 1 + minop(i - 1, j - 1, s1, s2, dp);// add operations
 
-            int insert = 1 + minop(i, j - 1, s1, s2, dp);
-            int delete = 1 + minop(i - 1, j, s1, s2, dp);
+        int delete =1+solve(w1,w2,l1-1,l2);
+        int replace=1+solve(w1,w2,l1-1,l2-1);
+        int insert = 1+solve(w1,w2,l1,l2-1);
 
-            minways = Math.min(replace, Math.min(insert, delete));
-        }
-        dp[i][j] = minways;
-
-        return dp[i][j];// return minways;
+         dp[l1][l2]= Math.min(Math.min(delete,replace),insert);
+         return dp[l1][l2];
     }
 
     public int minDistance(String word1, String word2) {
-        int i = word1.length();
-        int j = word2.length();
-        int[][] dp = new int[i][j];
-
-        for (int k = 0; k < i; k++) {
-            Arrays.fill(dp[k], -1);
+        int l1=word1.length();
+        int l2=word2.length();
+        dp=new int[l1][l2];
+        for(int i=0;i<l1;i++){
+            Arrays.fill(dp[i],-1);
         }
 
-        return minop(i - 1, j - 1, word1, word2, dp);
+      int  minop=solve(word1,word2,l1-1,l2-1);
+       return minop;
     }
 }
