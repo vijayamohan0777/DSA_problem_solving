@@ -1,15 +1,14 @@
 class Solution {
     public int maxProfit(int[] prices) {
-        int minbuy=prices[0];
         int maxprofit=0;
-        for(int i=1;i<prices.length;i++){
-            if(prices[i]<minbuy){
-                minbuy=prices[i];
+          int buy=prices[0];
+        for(int x:prices){
+            if(x <=buy){
+              buy=x;
             }else{
-                maxprofit=Math.max(maxprofit,prices[i]-minbuy);
+                maxprofit=Math.max(maxprofit,x-buy);
             }
         }
-
         return maxprofit;
     }
 }
