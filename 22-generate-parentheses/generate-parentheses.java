@@ -1,25 +1,28 @@
 class Solution {
-    void solve(int n,List<String> ans,String current,int open,int close){
-            if(current.length() == 2*n){
-                ans.add(current);
-                return;
-            }
-         
-          if(open<n){
-            solve(n,ans,current+"(",open+1,close);
-          }
 
-          if(close<open){
-            solve(n,ans,current+")",open,close+1);
-          }
+    void  solve(int n,int open,int close,String currentans,List<String> ans){
 
+        if(currentans.length() == 2*n){
+            ans.add(currentans);
+            return ;
+        }
+
+        if(open < n){
+            solve(n,open +1,close,currentans+"(",ans);
+        }
+        if(close < open){
+            solve(n,open ,close +1,currentans+")",ans);
+        }
     }
     public List<String> generateParenthesis(int n) {
-        List<String>ans=new ArrayList<>();
-        String current="";
-        int open=0,close=0;
-        solve(n, ans,current,open,close);
-        
+         
+        String currentans="";
+        List<String> ans=new ArrayList<>();
+        int open=0;
+        int close=0;
+
+        solve(n,open,close,currentans,ans);
+
         return ans;
     }
 }
