@@ -3,6 +3,7 @@ class Solution {
         
         ListNode head=null;
         ListNode temp=null;
+        System.out.println(l1.val +" "+l2.val);
         int sum=0;
         int carry=0;
         while(l1!=null || l2!=null || carry!=0){
