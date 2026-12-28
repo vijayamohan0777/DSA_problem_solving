@@ -10,12 +10,11 @@
  */
 class Solution {
     public int[] nodesBetweenCriticalPoints(ListNode head) {
-        int[] ans=new int[2];
-         Arrays.fill(ans,-1);
+        // int[] ans = {-1, -1};
         List<Integer> locals=new ArrayList<>();
 
         if(head.next.next==null){
-            return ans;
+            return new int[]{-1,-1};
         }
 
         ListNode prev=head;
@@ -35,7 +34,7 @@ class Solution {
         }
 
         if(locals.size() < 2){
-            return ans;
+            return new int[]{-1,-1};
         }
         
         int minDiff = Integer.MAX_VALUE;
@@ -43,8 +42,9 @@ class Solution {
             minDiff = Math.min(minDiff, locals.get(i) - locals.get(i - 1));
         }
 
-        ans[0] = minDiff;
-        ans[1] = locals.get(locals.size() - 1) - locals.get(0);
-        return ans;
+      //  ans[0] = minDiff;
+      //  ans[1] = locals.get(locals.size() - 1) - locals.get(0);
+      int maxDiff=locals.get(locals.size() - 1) - locals.get(0);
+        return new int[] {minDiff,maxDiff};
     }
 }
