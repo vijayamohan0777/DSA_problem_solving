@@ -1,24 +1,24 @@
 class Solution {
     public int[] findBall(int[][] grid) {
-
         int m = grid.length;
         int n = grid[0].length;
-
         int[] ans = new int[n];
 
-        for (int c = 0; c < n; c++) {
-            int col = c;
+        for (int startCol = 0; startCol < n; startCol++) {
+            int col = startCol;
             for (int r = 0; r < m; r++) {
-                int nc = col + grid[r][col];
+                int nextCol = col + grid[r][col];
 
-                if (nc < 0 || nc >= n || grid[r][col] != grid[r][nc]) {
+                // Stuck if hitting left/right wall OR forming a V-shape with neighbor
+                if (nextCol < 0 || nextCol >= n || grid[r][col] != grid[r][nextCol]) {
                     col = -1;
                     break;
                 }
-                col = nc;
+                col = nextCol;
             }
-            ans[c] = col;
+            ans[startCol] = col;
         }
+
         return ans;
     }
 }
